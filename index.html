@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f3f3f3;
+            color: #000;
+        }
+
+        .hero-container {
+            display: flex;
+            width: 100vw;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        section.leftside {
+            width: 50%;
+            padding: 40px 0 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #f3f3f3;
+            z-index: 1;
+        }
+
+        .leftside .logo {
+            width: 40px;
+            height: auto;
+        }
+
+        .hero-text {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        section.leftside h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 5px;
+        }
+
+        section.leftside h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #000;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        section.leftside p {
+            font-size: 0.95rem;
+            color: #888888;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        section.leftside .icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .icons img {
+            width: 38px;
+            height: 38px;
+            padding: 8px;
+            background-color: #c4c4c4;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .icons img:hover {
+            transform: translateY(-2px);
+        }
+
+        .email-container,
+        .linkedin-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .email-hover-box,
+        .linkedin-hover-box {
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            margin-bottom: 10px;
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            white-space: nowrap;
+            transform: translateY(10px);
+            transition: visibility 0.3s, opacity 0.3s, transform 0.3s ease-out;
+            cursor: default;
+        }
+
+        .email-hover-box p,
+        .linkedin-hover-box p {
+            font-size: 0.8rem;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .email-container:hover .email-hover-box,
+        .linkedin-container:hover .linkedin-hover-box {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section.right {
+            width: 55%;
+            margin-left: -5%;
+            background-color: #000;
+            color: #fff;
+            padding: 40px 80px 60px 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+            z-index: 2;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links li a,
+        .skills-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .skills-hover-box {
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 15px;
+            background: #181818;
+            color: #fff;
+            width: 240px;
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 1px solid #333333;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            transform: translateY(-8px);
+            transition: visibility 0.25s, opacity 0.25s, transform 0.25s ease-out;
+            cursor: default;
+        }
+
+        .skills-hover-box::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 20px;
+            border-width: 6px;
+            border-style: solid;
+            border-color: transparent transparent #181818 transparent;
+        }
+
+        .skills-hover-box p {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: #d0d0d0;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .skills-hover-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .skills-hover-box ul li {
+            font-size: 0.8rem;
+            color: #fff;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .nav-links li:hover .skills-hover-box {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-links button.contact-btn {
+            background-color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 20px;
+            cursor: pointer;
+        }
+
+        .nav-links button.contact-btn a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .content-display-wrapper {
+            margin-top: auto;
+            margin-bottom: auto;
+            max-width: 550px;
+            display: grid;
+            grid-template-areas: "stack";
+            align-items: center;
+        }
+
+        .quote-box, 
+        .loop-image-box {
+            grid-area: stack;
+        }
+
+        .quote-box {
+            animation: showQuote 10s ease-in-out infinite;
+        }
+
+        .loop-image-box {
+            opacity: 0;
+            animation: showImage 10s ease-in-out infinite;
+        }
+
+        .loop-image-box img {
+            max-width: 100%;
+            max-height: 600px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes showQuote {
+            0%, 45% { opacity: 1; transform: translateY(0); pointer-events: auto; }
+            50%, 95% { opacity: 0; transform: translateY(10px); pointer-events: none; }
+            100% { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        }
+
+        @keyframes showImage {
+            0%, 45% { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+            50%, 95% { opacity: 1; transform: translateY(0); pointer-events: auto; }
+            100% { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+        }
+
+        .right h1 {
+            font-size: 1.1rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #d1d1d1;
+            margin-bottom: 15px;
+        }
+
+        .right b {
+            font-size: 0.95rem;
+            color: #fff;
+            display: block;
+        }
+
+        .about-section-wrapper {
+            background-color: #dcdcdc;
+            padding: 80px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-box {
+            border: 3px solid #000;
+            padding: 10px 30px;
+            font-weight: bold;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .about-text {
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            color: #555;
+            max-width: 500px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        .explore-btn {
+            font-size: 0.7rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 150px;
+            margin: 30px 0 50px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #000;
+        }
+
+        .divider-icon {
+            font-size: 0.8rem;
+            letter-spacing: -2px;
+            font-weight: bold;
+        }
+
+        .services-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .services-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .service-card {
+            display: flex;
+            text-align: left;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .service-card.centered-card {
+            max-width: 305px;
+        }
+
+        .service-icon-placeholder {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-info h3 {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .service-info p {
+            font-size: 0.65rem;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .skills-section {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+
+        .category-title {
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 30px 0 25px 0;
+            text-align: left;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 30px 20px;
+            width: 100%;
+            justify-items: center;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-placeholder {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .skill-name {
+            font-size: 0.7rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #333;
+            text-align: center;
+        }
+
+        .works-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            width: 100%;
+        }
+
+        .page-header {
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #777;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .works-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .work-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .work-card {
+            background-color: #000;
+            color: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .work-card-link:hover .work-card {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
+        }
+
+        .work-info span.category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .work-info h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .work-info p {
+            font-size: 0.85rem;
+            color: #d0d0d0;
+            line-height: 1.4;
+        }
+
+        .arrow-icon {
+            font-size: 1.4rem;
+            color: #fff;
+            transition: transform 0.25s ease;
+            padding-left: 20px;
+        }
+
+        .work-card-link:hover .arrow-icon {
+            transform: translateX(6px);
+        }
+
+        .contact-section-wrapper {
+            background-color: #dcdcdc;
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .contact-container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .contact-subtitle {
+            font-size: 0.8rem;
+            color: #444;
+            max-width: 520px;
+            line-height: 1.6;
+            margin-bottom: 50px;
+        }
+
+        .contact-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .form-group {
+            position: relative;
+            width: 100%;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid #000;
+            padding: 12px 16px 12px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #000;
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #777;
+            font-weight: 700;
+        }
+
+        .form-group::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background-color: #000;
+        }
+
+        .form-group textarea {
+            height: 140px;
+            resize: none;
+        }
+
+        .submit-btn-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .submit-btn-wrapper::before,
+        .submit-btn-wrapper::after {
+            content: '';
+            width: 2px;
+            height: 25px;
+            background-color: #000;
+        }
+
+        .submit-btn {
+            background: transparent;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #000;
+            padding: 5px 15px;
+        }
+
+        .submit-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        @media (max-width: 900px) {
+            .hero-container {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            section.leftside, 
+            section.right {
+                width: 100%;
+                margin-left: 0;
+                clip-path: none;
+                padding: 40px;
+            }
+
+            section.right {
+                padding-top: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .services-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+                max-width: 100%;
+            }
+
+            .service-card {
+                max-width: 400px;
+            }
+
+            .skills-section {
+                align-items: center;
+            }
+
+            .category-title {
+                text-align: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px 15px;
+            }
+
+            .works-container {
+                padding: 50px 20px;
+            }
+
+            .work-card {
+                padding: 24px;
+            }
+
+            .work-info h2 {
+                font-size: 1.15rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .service-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .service-info h3 {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-container">
+        <section class="leftside">
+            <img class="logo" src="./Portfoliologo.png" alt="logo">
+            
+            <div class="hero-text">
+                <h3>Hi, I am</h3>
+                <h2>Oluwatosin Daniel</h2>
+                <p>Fullstack Web Developer</p>
+            </div>
+
+            <div class="icons">
+                <div class="email-container">
+                    <img src="./Vector.png" alt="Email">
+                    <div class="email-hover-box">
+                        <p>Tosindaniels93@gmail.com</p>
+                    </div>
+                </div>
+                <img src="./Vector2.png" alt="GitHub">
+                <div class="linkedin-container">
+                    <img src="./Vector3.png" alt="LinkedIn">
+                    <div class="linkedin-hover-box">
+                        <p>Tosindaniels93@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section> 
+
+        <section class="right">
+            <nav>
+                <ul class="nav-links">
+                    <li>
+                        <a href="#about">About me</a>
+                    </li>
+                    <li>
+                        <span class="skills-link">Skills</span>
+                        <div class="skills-hover-box">
+                            <p>Proficiency in languages & technologies including:</p>
+                            <ul>
+                                <li>HTML & CSS</li>
+                                <li>Python</li>
+                                <li>UI/UX Design</li>
+                                <li>MySQL</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="">Portfolio</a>
+                    </li>
+                    <li>
+                        <button class="contact-btn"><a href="">CONTACT ME</a></button>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="content-display-wrapper">
+                <div class="quote-box">
+                    <h1>
+                        There is no doubt that creativity is the most important human resource of all.
+                        Without creativity, there would be no progress, and we would be forever repeating the same
+                        patterns.
+                    </h1>
+                    <b>Edward de Bono</b>
+                </div>
+
+                <div class="loop-image-box">
+                    <img src="./Myself.JPG" alt="Featured Work">
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <section id="about" class="about-section-wrapper">
+        <div class="about-container">
+            <div class="section-box">About Me</div>
+            
+            <p class="about-text">
+               My name is Gbenebitse Oluwatosin Daniel, a web developer based in Lagos, Nigeria (originally from Warri South West, Delta State). I hold a B.Sc. 
+               in Social Work from UNILAG, a Diploma in Directing & Cinematography from Royal Arts Academy, and a Diploma in Full Stack Web Development from Aptech.
+            </p>
+
+            <div class="explore-btn">| EXPLORE |</div>
+
+            <div class="divider">
+                <span class="divider-icon">\\\\\</span>
+            </div>
+
+            <div class="services-container">
+                <div class="services-row">
+                    <div class="service-card">
+                        <div class="service-icon-placeholder"></div>
+                        <div class="service-info">
+                            <h3>Design</h3>
+                            <p>I can design the site based on your needs and suggestions. I can also design the site from scratch and consult you during the job.</p>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon-placeholder"></div>
+                        <div class="service-info">
+                            <h3>Development</h3>
+                            <p>I can design the site based on your needs and suggestions. I can also design the site from scratch and consult you during the job.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="services-row">
+                    <div class="service-card centered-card">
+                        <div class="service-icon-placeholder"></div>
+                        <div class="service-info">
+                            <h3>Maintenance</h3>
+                            <p>I can design the site based on your needs and suggestions. I can also design the site from scratch and consult you during the job.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider">
+                <span class="divider-icon">\\\\\</span>
+            </div>
+
+            <div class="section-box">Skills</div>
+
+            <div class="skills-section">
+                <div class="category-title">Using Now:</div>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="icon-placeholder">
+                            <img src="./Group 12.svg" alt="HTML5 Icon">
+                        </div>
+                        <span class="skill-name">HTML5</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="icon-placeholder">
+                            <img src="./Group 13.svg" alt="CSS3 Icon">
+                        </div>
+                        <span class="skill-name">CSS3</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="icon-placeholder">
+                            <img src="./Group.svg" alt="JavaScript Icon">
+                        </div>
+                        <span class="skill-name">JAVASCRIPT</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="icon-placeholder">
+                            <img src="./git.svg" alt="Git Icon">
+                        </div>
+                        <span class="skill-name">GIT</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="icon-placeholder">
+                            <img src="./figma.svg" alt="Figma Icon">
+                        </div>
+                        <span class="skill-name">FIGMA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="works" class="works-container">
+        <div class="page-header">
+            <h1>Selected Works</h1>
+            <p>Click any project to explore the live template or article.</p>
+        </div>
+
+        <div class="works-list">
+            <a href="https://tosindaniels93-design.github.io/Recycling/" class="work-card-link">
+                <div class="work-card">
+                    <div class="work-info">
+                        <span class="category">Full Layout & Authentication</span>
+                        <h2>Waste Recycling & Exchange</h2>
+                        <p>A web platform designed to facilitate waste management exchange, featuring secure user login and feature showcases.</p>
+                    </div>
+                    <div class="arrow-icon">&rarr;</div>
+                </div>
+            </a>
+
+            <a href="https://tosindaniels93-design.github.io/Cooking-Template/" class="work-card-link">
+                <div class="work-card">
+                    <div class="work-info">
+                        <span class="category">Frontend Design</span>
+                        <h2>Cooking Template</h2>
+                        <p>A responsive layout built for culinary projects, recipe listings, and cooking guides.</p>
+                    </div>
+                    <div class="arrow-icon">&rarr;</div>
+                </div>
+            </a>
+
+            <a href="https://professional-chef-guide.vercel.app" class="work-card-link">
+                <div class="work-card">
+                    <div class="work-info">
+                        <span class="category">Article & Guide</span>
+                        <h2>Guide on How to Become a Professional Chef</h2>
+                        <p>An article providing career insights, kitchen essentials, and training steps for culinary paths.</p>
+                    </div>
+                    <div class="arrow-icon">&rarr;</div>
+                </div>
+            </a>
+
+            <a href="https://tosindaniels93-design.github.io/Newspaper/" class="work-card-link">
+                <div class="work-card">
+                    <div class="work-info">
+                        <span class="category">Editorial Layout</span>
+                        <h2>Newspaper Article</h2>
+                        <p>A multi-column editorial page layout styled to replicate modern digital news publication layouts.</p>
+                    </div>
+                    <div class="arrow-icon">&rarr;</div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <section id="contact" class="contact-section-wrapper">
+        <div class="contact-container">
+            <div class="section-box">Contact</div>
+
+            <p class="contact-subtitle">
+                You will find a contact form attached below , please feel free to fill it out. Don't hesitate to reach out if you have any questions or would like to discuss bookings!
+            </p>
+
+            <form class="contact-form" action="#" method="POST" novalidate>
+                <div class="form-group">
+                    <input type="text" placeholder="ENTER YOUR NAME">
+                </div>
+
+                <div class="form-group">
+                    <input type="email" placeholder="ENTER YOUR EMAIL">
+                </div>
+
+                <div class="form-group">
+                    <input type="tel" placeholder="PHONE NUMBER">
+                </div>
+
+                <div class="form-group">
+                    <textarea placeholder="YOUR MESSAGE"></textarea>
+                </div>
+
+                <div class="submit-btn-wrapper">
+                    <button type="submit" class="submit-btn" disabled>SUBMIT</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>
